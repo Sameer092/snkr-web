@@ -4,6 +4,36 @@ A production-grade, full-stack sneaker e-commerce platform built with the MERN s
 
 ---
 
+## Screens
+
+Previews of the main pages in the dark theme. They are drawn from the app's own layouts and styles with demo data (invented brands, products and customers). They are not real captures of the running app.
+
+<p align="center">
+  <img src="docs/screens/home.png" width="49%" alt="Home page with the hero slider" />
+  <img src="docs/screens/shop.png" width="49%" alt="Shop page with the filter panel open" />
+</p>
+<p align="center"><sub><b>Home</b>: hero slider, brands, featured drops &nbsp;·&nbsp; <b>Shop</b>: filters, sorting, grid and list views</sub></p>
+
+<p align="center">
+  <img src="docs/screens/search.png" width="49%" alt="Search modal with instant results" />
+  <img src="docs/screens/product.png" width="49%" alt="Product detail page" />
+</p>
+<p align="center"><sub><b>Search</b>: debounced instant results &nbsp;·&nbsp; <b>Product</b>: gallery, size picker, wishlist</sub></p>
+
+<p align="center">
+  <img src="docs/screens/cart.png" width="49%" alt="Cart drawer" />
+  <img src="docs/screens/checkout.png" width="49%" alt="Checkout payment step" />
+</p>
+<p align="center"><sub><b>Cart drawer</b>: quantities, shipping and tax &nbsp;·&nbsp; <b>Checkout</b>: shipping, then Stripe payment</sub></p>
+
+<p align="center">
+  <img src="docs/screens/order.png" width="49%" alt="Order detail page with tracking progress" />
+  <img src="docs/screens/admin.png" width="49%" alt="Admin dashboard" />
+</p>
+<p align="center"><sub><b>Order tracking</b>: status timeline and summary &nbsp;·&nbsp; <b>Admin</b>: revenue chart, top products, orders</sub></p>
+
+---
+
 ## Tech Stack
 
 ### Frontend
