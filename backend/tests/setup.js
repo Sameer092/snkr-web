@@ -25,7 +25,9 @@ let mongod;
 
 beforeAll(async () => {
   mongod = await MongoMemoryServer.create();
-  await mongoose.connect(mongod.getUri());
+  // The MongoDB driver loads `os` with a dynamic import(), which Jest's sandbox blocks,
+  // so hand it over directly. Without this the server rejects the handshake.
+  await mongoose.connect(mongod.getUri(), { runtimeAdapters: { os: require('os') } });
 });
 
 afterEach(async () => {
