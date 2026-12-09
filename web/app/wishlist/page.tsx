@@ -8,6 +8,7 @@ import { useWishlistStore } from '@/store/wishlistStore';
 import { useAuthStore } from '@/store/authStore';
 import { useQuery } from '@tanstack/react-query';
 import { productService } from '@/services/productService';
+import type { Product } from '@/types';
 import ProductCard from '@/components/product/ProductCard';
 import ProductCardSkeleton from '@/components/product/ProductCardSkeleton';
 import Navbar from '@/components/layout/Navbar';
@@ -22,13 +23,13 @@ export default function WishlistPage() {
   const { data, isLoading } = useQuery({
     queryKey: ['products', 'wishlist', wishlistIds],
     queryFn: async () => {
-      if (wishlistIds.length === 0) return { data: { products: [] } };
+      if (wishlistIds.length === 0) return { data: [] as Product[] };
       return productService.getProducts({ limit: 100 });
     },
     enabled: wishlistIds.length > 0,
   });
 
-  const allProducts = data?.data?.products || [];
+  const allProducts = data?.data || [];
   const wishlistProducts = allProducts.filter((p) => wishlistIds.includes(p._id));
 
   return (

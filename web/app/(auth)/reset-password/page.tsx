@@ -83,7 +83,7 @@ function ResetPasswordContent() {
     >
       <div className="text-center mb-8">
         <h1 className="text-3xl font-black text-white">Set new password</h1>
-        <p className="text-gray-400 mt-2">Choose a strong password you haven't used before.</p>
+        <p className="text-gray-400 mt-2">Choose a strong password you haven&apos;t used before.</p>
       </div>
 
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
