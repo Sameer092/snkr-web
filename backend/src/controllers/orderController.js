@@ -233,7 +233,7 @@ exports.cancelOrder = catchAsync(async (req, res) => {
 
   // Refund via Stripe
   if (order.paymentStatus === 'paid' && order.paymentIntentId) {
-    const refund = await stripe.refunds.create({
+    await stripe.refunds.create({
       payment_intent: order.paymentIntentId,
       reason: 'requested_by_customer',
     });
@@ -318,7 +318,7 @@ exports.getAllOrders = catchAsync(async (req, res) => {
 });
 
 exports.updateOrderStatus = catchAsync(async (req, res) => {
-  const { status, trackingNumber, trackingUrl, note } = req.body;
+  const { status, trackingNumber, trackingUrl } = req.body;
   const { id } = req.params;
 
   const order = await Order.findById(id).populate('user', 'name email');

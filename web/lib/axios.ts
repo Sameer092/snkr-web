@@ -64,6 +64,8 @@ api.interceptors.response.use(
         processQueue(refreshError, null);
         if (typeof window !== 'undefined') {
           localStorage.removeItem('accessToken');
+          // Outside React, so no router here; a full reload also clears in-memory auth state.
+          // eslint-disable-next-line @next/next/no-location-assign-relative-destination
           window.location.href = '/login';
         }
         return Promise.reject(refreshError);

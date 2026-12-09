@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect, useRef, useCallback } from 'react';
+import { useState, useEffect, useRef, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Search, X, ArrowRight, TrendingUp } from 'lucide-react';
 import Link from 'next/link';
@@ -47,8 +47,8 @@ export default function SearchModal({ isOpen, onClose }: Props) {
     return () => document.removeEventListener('keydown', handleKey);
   }, [isOpen, onClose]);
 
-  const fetchSuggestions = useCallback(
-    debounce(async (q: string) => {
+  const fetchSuggestions = useMemo(
+    () => debounce(async (q: string) => {
       if (q.length < 2) { setSuggestions([]); setIsLoading(false); return; }
       setIsLoading(true);
       try {
