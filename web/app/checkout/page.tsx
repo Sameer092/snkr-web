@@ -67,7 +67,7 @@ export default function CheckoutPage() {
   useEffect(() => {
     if (!isAuthenticated) { router.push('/login?redirect=/checkout'); return; }
     if (items.length === 0) { router.push('/cart'); return; }
-  }, [isAuthenticated, items]);
+  }, [isAuthenticated, items, router]);
 
   const sub = subtotal();
   const shippingCost = sub >= 150 ? 0 : (SHIPPING_OPTIONS.find(s => s.id === shippingMethod)?.price || 9.99);

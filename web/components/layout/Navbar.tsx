@@ -193,6 +193,8 @@ export default function Navbar() {
                     className="flex items-center gap-2 px-3 py-2 rounded-xl hover:bg-gray-100 dark:hover:bg-white/5 transition-colors"
                   >
                     {user?.avatar?.url ? (
+                      // Plain <img>: avatar hosts are not guaranteed to be in next.config remotePatterns.
+                      // eslint-disable-next-line @next/next/no-img-element
                       <img src={user.avatar.url} alt={user.name} className="w-7 h-7 rounded-full object-cover" />
                     ) : (
                       <div className="w-7 h-7 rounded-full bg-brand-500 flex items-center justify-center text-white text-xs font-bold">

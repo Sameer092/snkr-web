@@ -54,6 +54,7 @@ export interface Product {
   effectivePrice: number;
   discountPercent: number;
   colorway?: string;
+  material?: string;
   colors: string[];
   variants: ProductVariant[];
   totalStock: number;
@@ -194,6 +195,7 @@ export interface ProductFilters {
   isFeatured?: boolean;
   isNewArrival?: boolean;
   isBestSeller?: boolean;
+  isFlashSale?: boolean;
   sort?: SortOption;
   q?: string;
   page?: number;

@@ -1,6 +1,6 @@
 const router = require('express').Router();
 const reviewController = require('../controllers/reviewController');
-const { protect, restrictTo } = require('../middleware/auth');
+const { protect } = require('../middleware/auth');
 const upload = require('../middleware/upload');
 
 router.get('/product/:productId', reviewController.getProductReviews);

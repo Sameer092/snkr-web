@@ -42,7 +42,7 @@ export default function ProductModal({ product, onClose, onSaved }: {
     product?.variants?.map(v => ({ size: v.size, stock: v.stock })) || [{ size: '', stock: 0 }]
   );
 
-  const { register, handleSubmit, formState: { errors } } = useForm<FormData>({
+  const { register, handleSubmit, formState: { errors } } = useForm<z.input<typeof schema>, unknown, FormData>({
     resolver: zodResolver(schema),
     defaultValues: product ? {
       title: product.title,

@@ -27,7 +27,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
     if (!isAuthenticated || user?.role !== 'admin') {
       router.push('/');
     }
-  }, [isAuthenticated, user]);
+  }, [isAuthenticated, user, router]);
 
   if (!isAuthenticated || user?.role !== 'admin') return null;
 

@@ -105,7 +105,7 @@ productSchema.virtual('discountPercent').get(function () {
   return Math.round(((this.price - this.salePrice) / this.price) * 100);
 });
 
-productSchema.pre('save', async function (next) {
+productSchema.pre('save', async function () {
   if (this.isModified('title') || this.isNew) {
     let slug = slugify(this.title, { lower: true, strict: true });
     const existing = await mongoose.model('Product').findOne({ slug, _id: { $ne: this._id } });
@@ -117,8 +117,6 @@ productSchema.pre('save', async function (next) {
     this.totalStock = this.variants.reduce((acc, v) => acc + (v.stock || 0), 0);
     this.isAvailable = this.totalStock > 0;
   }
-
-  next();
 });
 
 module.exports = mongoose.model('Product', productSchema);

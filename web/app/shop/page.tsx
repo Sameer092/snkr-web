@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect, useCallback } from 'react';
+import { Suspense, useState, useEffect, useCallback } from 'react';
 import { useSearchParams, useRouter } from 'next/navigation';
 import { useQuery } from '@tanstack/react-query';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -20,7 +20,16 @@ const SORT_OPTIONS: { label: string; value: SortOption }[] = [
   { label: 'Top Rated', value: '-ratings.average' },
 ];
 
+// useSearchParams needs a Suspense boundary or the production build fails to prerender /shop.
 export default function ShopPage() {
+  return (
+    <Suspense fallback={null}>
+      <ShopContent />
+    </Suspense>
+  );
+}
+
+function ShopContent() {
   const searchParams = useSearchParams();
   const router = useRouter();
   const [filterOpen, setFilterOpen] = useState(false);

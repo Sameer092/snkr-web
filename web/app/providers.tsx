@@ -22,13 +22,13 @@ function AuthBootstrap({ children }: { children: React.ReactNode }) {
         }
       });
     }
-  }, []);
+  }, [fetchMe, setItems]);
 
   useEffect(() => {
     if (user?.wishlist) {
       setItems(user.wishlist);
     }
-  }, [user]);
+  }, [user, setItems]);
 
   return <>{children}</>;
 }

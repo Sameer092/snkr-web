@@ -94,7 +94,7 @@ orderSchema.index({ orderStatus: 1 });
 orderSchema.index({ paymentStatus: 1 });
 orderSchema.index({ createdAt: -1 });
 
-orderSchema.pre('save', async function (next) {
+orderSchema.pre('save', async function () {
   if (this.isNew && !this.orderNumber) {
     const count = await mongoose.model('Order').countDocuments();
     this.orderNumber = `SV${Date.now().toString(36).toUpperCase()}${(count + 1).toString().padStart(4, '0')}`;
@@ -106,8 +106,6 @@ orderSchema.pre('save', async function (next) {
       timestamp: new Date(),
     });
   }
-
-  next();
 });
 
 module.exports = mongoose.model('Order', orderSchema);
